@@ -1,5 +1,7 @@
 # Questionário — Mapeamento da rotina documental
 
+![Mapeamento da rotina documental](tela.png)
+
 Formulário estático para mapear, com precisão, o fluxo real de documentos de um escritório de contabilidade: como os documentos chegam, circulam, custam tempo e causam dor. Não existe resposta errada — quanto mais real a resposta, melhor.
 
 Publicado via GitHub Pages: https://rfernandes10.github.io/questionario-rotina/
