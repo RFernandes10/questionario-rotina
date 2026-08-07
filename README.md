@@ -6,7 +6,7 @@ Publicado via GitHub Pages: https://rfernandes10.github.io/questionario-rotina/
 
 ## Como funciona
 
-1. O respondente (ex.: sua irmã) abre o link e preenche o questionário (Blocos A–J).
+1. O respondente (ex.: Presidente, Diretor) abre o link e preenche o questionário (Blocos A–J).
 2. No fim, toca em **"Copiar respostas para o WhatsApp"**.
 3. As respostas são copiadas prontas e o WhatsApp abre já com o chat do destinatário;
    o respondente cola o texto e envia.
