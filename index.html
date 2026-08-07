@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário — Mapeamento da rotina documental</title>
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --paper-line: #d8d0bd;
+    --ink: #2b2620;
+    --ink-soft: #6b6255;
+    --navy: #1f3a52;
+    --navy-deep: #16293b;
+    --stamp: #a8422f;
+    --ok: #3f6b4a;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size: 100% 2.1em;
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Georgia', 'Times New Roman', serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .utility { font-family: 'Courier New', ui-monospace, monospace; letter-spacing: 0.04em; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 100px; }
+
+  header.hero {
+    position: relative;
+    padding: 40px 32px 32px;
+    background: var(--navy-deep);
+    color: #f1ece0;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c9a27a;
+    margin-bottom: 14px;
+  }
+  header.hero h1 {
+    font-size: 30px;
+    margin: 0 0 6px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  header.hero p.sub {
+    margin: 0;
+    color: #b9c4cd;
+    font-size: 15.5px;
+    max-width: 46ch;
+  }
+  .stamp {
+    position: absolute;
+    top: 32px; right: 28px;
+    border: 2px solid var(--stamp);
+    color: var(--stamp);
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 3px;
+    transform: rotate(4deg);
+    opacity: 0.85;
+  }
+
+  .objetivo {
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-left: 4px solid var(--stamp);
+    padding: 16px 20px;
+    margin: 22px 0 40px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .objetivo b { color: var(--ink); }
+
+  .tabs {
+    display: flex; gap: 2px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .tab-btn {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    background: none; border: none; cursor: pointer;
+    padding: 10px 4px; margin-right: 22px;
+    color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--stamp); }
+
+  section.bloco {
+    margin-bottom: 8px;
+  }
+  .bloco-header {
+    display: flex; align-items: baseline; gap: 10px;
+    margin: 44px 0 20px;
+  }
+  .bloco-tag {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    background: var(--navy); color: #f1ece0;
+    padding: 3px 8px; border-radius: 2px; flex-shrink: 0;
+  }
+  .bloco-header h2 {
+    font-size: 18px; font-weight: 500; margin: 0;
+    color: var(--navy-deep);
+  }
+
+  .pergunta { margin-bottom: 22px; }
+  .pergunta label {
+    display: block;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .pergunta .n { color: var(--stamp); font-weight: 600; margin-right: 2px; }
+  textarea, input[type=text] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    padding: 10px 12px;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--navy); }
+  textarea { min-height: 64px; }
+  input[type="number"] {
+    width: 150px;
+    font-family: inherit; font-size: 15px;
+    color: var(--ink); background: var(--card);
+    border: 1px solid var(--paper-line); border-radius: 3px;
+    padding: 10px 12px; outline: none;
+  }
+  input[type="number"]:focus { border-color: var(--navy); }
+  select {
+    width: 100%;
+    font-family: inherit; font-size: 14px;
+    color: var(--ink); background: var(--card);
+    border: 1px solid var(--paper-line); border-radius: 3px;
+    padding: 10px 12px; outline: none;
+  }
+  select:focus { border-color: var(--navy); }
+  .resumo {
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-left: 4px solid var(--navy);
+    border-radius: 3px;
+    padding: 18px 20px;
+    margin-top: 34px;
+  }
+  .stat .stat-label {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 4px;
+  }
+  .stat .kpi { font-size: 26px; font-weight: 600; color: var(--navy-deep); }
+
+  .inventario {
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .inv-instrucao {
+    font-size: 13px; font-style: italic; color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .inv-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 180px;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .inv-row:last-child { border-bottom: none; }
+  .inv-row input[type=checkbox] {
+    width: 18px; height: 18px; accent-color: var(--stamp);
+  }
+  .inv-row .nome { font-size: 13.5px; }
+  .inv-row input[type=text] { padding: 5px 8px; font-size: 12.5px; }
+
+  .submit-area {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--paper-line);
+    text-align: center;
+  }
+  button.enviar {
+    font-family: 'Courier New', ui-monospace, monospace;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 13px;
+    background: var(--navy-deep); color: #f1ece0;
+    border: none; padding: 14px 30px;
+    border-radius: 3px; cursor: pointer;
+  }
+  button.enviar:hover { background: var(--navy); }
+  button.enviar:disabled { opacity: 0.5; cursor: not-allowed; }
+  .exportar {
+    font-family: 'Courier New', ui-monospace, monospace;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    font-size: 12px;
+    background: var(--card); color: var(--navy-deep);
+    border: 1px solid var(--paper-line);
+    padding: 10px 16px;
+    border-radius: 3px; cursor: pointer;
+  }
+  .exportar:hover { border-color: var(--navy); background: #faf8f1; }
+  .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+
+  .done-screen {
+    text-align: center;
+    padding: 90px 20px;
+  }
+  .done-screen .stampmark {
+    display: inline-block;
+    border: 3px solid var(--ok);
+    color: var(--ok);
+    font-family: 'Courier New', ui-monospace, monospace;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    transform: rotate(-3deg);
+    margin-bottom: 22px;
+  }
+  .done-screen h2 { font-size: 22px; color: var(--navy-deep); margin: 0 0 10px; }
+  .done-screen p { color: var(--ink-soft); max-width: 42ch; margin: 0 auto; }
+
+  /* Admin / responses view */
+  .resp-list { display: flex; flex-direction: column; gap: 14px; }
+  .resp-card {
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    padding: 16px 18px;
+  }
+  .resp-card .meta {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--ink-soft);
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between;
+  }
+  .resp-card details summary {
+    cursor: pointer; font-size: 14px; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .resp-block { margin-bottom: 10px; }
+  .resp-block .q { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 2px; }
+  .resp-block .a { font-size: 14px; white-space: pre-wrap; }
+  .empty-state {
+    text-align: center; padding: 60px 20px; color: var(--ink-soft);
+  }
+  .loading { text-align: center; padding: 60px 20px; color: var(--ink-soft); font-family: 'Courier New', monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stamp">Confidencial</div>
+    <div class="eyebrow">Diagnóstico operacional</div>
+    <h1>Mapeamento da rotina documental</h1>
+    <p class="sub">Entender como os documentos chegam, circulam, custam tempo e causam dor no escritório. Não existe resposta errada — quanto mais real, melhor.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-form-btn" onclick="showTab('form')">Responder</button>
+    <button class="tab-btn" id="tab-resp-btn" onclick="showTab('respostas')">Ver respostas</button>
+  </div>
+
+  <div id="tab-form">
+    <form id="questionario">
+
+      <div class="objetivo"><b>Objetivo:</b> este questionário serve para mapear, com precisão, o fluxo real de documentos do escritório — sem burocracia, sem tentar acertar a resposta "certa".</div>
+
+      <!-- BLOCO A -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco A</span><h2>O escritório (contexto rápido)</h2></div>
+      <div class="pergunta"><label><span class="n">A1.</span> Quantas pessoas trabalham no escritório e quantas lidam diretamente com documentos?</label><textarea name="A1"></textarea></div>
+      <div class="pergunta"><label><span class="n">A2.</span> Quantos clientes ativos vocês têm hoje? De que perfis (MEI, Simples Nacional, Lucro Presumido, Lucro Real, com ou sem funcionários)?</label><textarea name="A2"></textarea></div>
+      <div class="pergunta"><label><span class="n">A3.</span> Qual sistema/programa contábil vocês usam (Domínio, Contmatic, Omie, Mastermaq, outro)? Vocês gostam dele ou há partes que odeiam?</label><textarea name="A3"></textarea></div>
+      <div class="pergunta"><label><span class="n">A4.</span> Como os clientes se comunicam com vocês hoje (WhatsApp, e-mail, telefone, portal, presencial)? Qual predomina?</label><textarea name="A4"></textarea></div>
+
+      <!-- BLOCO B -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco B</span><h2>Inventário de documentos</h2></div>
+      <div class="inventario">
+        <div style="padding: 14px 14px 0;" class="inv-instrucao">Marque os que entram regularmente e escreva ao lado o formato: papel, PDF escaneado, PDF gerado, XML, foto de celular, planilha.</div>
+        <div class="inv-row"><input type="checkbox" data-inv="NF-e (nota de venda/produto)"><div class="nome">NF-e (nota de venda/produto)</div><input type="text" placeholder="formato" data-invfmt="NF-e (nota de venda/produto)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="NFSe (nota de serviço)"><div class="nome">NFSe (nota de serviço)</div><input type="text" placeholder="formato" data-invfmt="NFSe (nota de serviço)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Cupom fiscal / SAT / ECF"><div class="nome">Cupom fiscal / SAT / ECF</div><input type="text" placeholder="formato" data-invfmt="Cupom fiscal / SAT / ECF"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="CT-e / MDF-e (transporte)"><div class="nome">CT-e / MDF-e (transporte)</div><input type="text" placeholder="formato" data-invfmt="CT-e / MDF-e (transporte)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Recibos (pagamento, entrega, despesa)"><div class="nome">Recibos (pagamento, entrega, despesa)</div><input type="text" placeholder="formato" data-invfmt="Recibos (pagamento, entrega, despesa)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Faturas de consumo (luz, água, internet, aluguel, telefone)"><div class="nome">Faturas de consumo (luz, água, internet, aluguel, telefone)</div><input type="text" placeholder="formato" data-invfmt="Faturas de consumo (luz, água, internet, aluguel, telefone)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Extratos bancários / comprovantes de depósito e transferência"><div class="nome">Extratos bancários / comprovantes de depósito e transferência</div><input type="text" placeholder="formato" data-invfmt="Extratos bancários / comprovantes de depósito e transferência"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Guias de imposto (DAS, DARF, GPS/INSS)"><div class="nome">Guias de imposto (DAS, DARF, GPS/INSS)</div><input type="text" placeholder="formato" data-invfmt="Guias de imposto (DAS, DARF, GPS/INSS)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Holerites / folha de pagamento / eSocial"><div class="nome">Holerites / folha de pagamento / eSocial</div><input type="text" placeholder="formato" data-invfmt="Holerites / folha de pagamento / eSocial"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Contratos (trabalho, prestação de serviço, aluguel)"><div class="nome">Contratos (trabalho, prestação de serviço, aluguel)</div><input type="text" placeholder="formato" data-invfmt="Contratos (trabalho, prestação de serviço, aluguel)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Pró-labore / pagamentos a sócios"><div class="nome">Pró-labore / pagamentos a sócios</div><input type="text" placeholder="formato" data-invfmt="Pró-labore / pagamentos a sócios"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Documentos de constituição (CNPJ, contrato social, alvará, RG/CPF)"><div class="nome">Documentos de constituição (CNPJ, contrato social, alvará, RG/CPF)</div><input type="text" placeholder="formato" data-invfmt="Documentos de constituição (CNPJ, contrato social, alvará, RG/CPF)"></div>
+        <div class="inv-row"><input type="checkbox" data-inv="Outros"><input type="text" class="nome" placeholder="Outros: especifique" style="border:none; border-bottom:1px solid var(--paper-line); padding:2px 0;" data-invoutro><input type="text" placeholder="formato" data-invfmt="Outros"></div>
+      </div>
+      <div class="pergunta"><label><span class="n">B1.</span> Dos que você marcou, quais são os 3 que mais consomem tempo da equipe? Por quê?</label><textarea name="B1"></textarea></div>
+      <div class="pergunta"><label><span class="n">B2.</span> Quais são os que mais causam erro ou retrabalho? Em que tipo de erro (valor trocado, CNPJ errado, documento trocado, data errada)?</label><textarea name="B2"></textarea></div>
+
+      <!-- BLOCO C -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco C</span><h2>O fluxo hoje (como os documentos circulam)</h2></div>
+      <div class="pergunta"><label><span class="n">C1.</span> Como o documento chega no escritório na maioria das vezes (WhatsApp, e-mail, físico, o cliente traz, o sistema gera)?</label><textarea name="C1"></textarea></div>
+      <div class="pergunta"><label><span class="n">C2.</span> O que acontece do momento que chega até ele estar "pronto" no sistema? Descreva o passo a passo real (ex.: recebe PDF → baixa → abre → confere → digita no Domínio → arquiva na pasta do cliente).</label><textarea name="C2"></textarea></div>
+      <div class="pergunta"><label><span class="n">C3.</span> Esse passo a passo é igual para todos os documentos ou cada tipo tem um caminho diferente?</label><textarea name="C3"></textarea></div>
+      <div class="pergunta"><label><span class="n">C4.</span> Alguém confere o que foi digitado depois? Ou "entra e está feito"?</label><textarea name="C4"></textarea></div>
+      <div class="pergunta"><label><span class="n">C5.</span> Existe um padrão de nome e organização dos arquivos (pasta por cliente, por mês)? Ou cada pessoa organiza do seu jeito?</label><textarea name="C5"></textarea></div>
+      <div class="pergunta"><label><span class="n">C6.</span> Depois de lançado, os documentos são arquivados onde (pasta digital, físico, sistema)? E vocês conseguem achar um documento de 2 anos atrás em quanto tempo? (minutos, horas, "boa sorte")</label><textarea name="C6"></textarea></div>
+
+      <!-- BLOCO D -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco D</span><h2>Tempo e mão de obra <span style="font-weight:400; font-style:italic; color:var(--stamp); font-size:14px;">(a parte mais importante)</span></h2></div>
+      <div class="pergunta"><label><span class="n">D1.</span> Em média, quantas horas por dia a equipe gasta só mexendo em documento (receber, organizar, digitar, conferir, arquivar)?</label><input type="number" name="D1" min="0" step="0.5" placeholder="ex.: 3"></div>
+      <div class="pergunta"><label><span class="n">D2.</span> Desse tempo, quanto % é digitação manual de um documento que já veio pronto (ex.: copiar nota pro sistema)?</label><input type="number" name="D2" min="0" max="100" placeholder="ex.: 60"></div>
+      <div class="pergunta"><label><span class="n">D3.</span> Quando o escritório fecha as obrigações do mês, esse trabalho aumenta muito? Quanto (dobra, triplica) e quais dias do mês são os piores?</label><textarea name="D3"></textarea></div>
+      <div class="pergunta"><label><span class="n">D4.</span> Quantos documentos entram por dia, mais ou menos?</label><input type="number" name="D4" min="0" placeholder="ex.: 80"></div>
+
+      <!-- BLOCO E -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco E</span><h2>Erros, retrabalho e o custo escondido</h2></div>
+      <div class="pergunta"><label><span class="n">E1.</span> Qual foi o último erro que vocês lembram causado por documento/digitação? O que aconteceu e quanto custou corrigir (tempo, multa, cliente bravo)?</label><textarea name="E1"></textarea></div>
+      <div class="pergunta"><label><span class="n">E2.</span> Já aconteceu de um documento se perder (sumiu, foi sobrescrito, ninguém sabe onde está)? Quantas vezes por mês?</label><textarea name="E2"></textarea></div>
+      <div class="pergunta"><label><span class="n">E3.</span> Já aconteceu de dois documentos serem digitados duas vezes, ou de lançar a nota errada no cliente errado?</label><textarea name="E3"></textarea></div>
+      <div class="pergunta"><label><span class="n">E4.</span> Quanto tempo vocês gastam por semana corrigindo erros que já foram lançados?</label><textarea name="E4"></textarea></div>
+      <div class="pergunta"><label><span class="n">E5.</span> Se um cliente perguntar "cadê o comprovante de tal mês?", quanto tempo leva pra achar e responder?</label><textarea name="E5"></textarea></div>
+
+      <!-- BLOCO F -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco F</span><h2>A caça aos documentos (falta de material)</h2></div>
+      <div class="pergunta"><label><span class="n">F1.</span> Quantos clientes são "relapsos" — atrasam mandar nota, recibo, comprovante? Mais ou menos quantos % dos clientes?</label><textarea name="F1"></textarea></div>
+      <div class="pergunta"><label><span class="n">F2.</span> Quantas vezes por semana alguém do escritório precisa cobrar cliente por documento? E isso acontece por WhatsApp, ligação, e-mail?</label><textarea name="F2"></textarea></div>
+      <div class="pergunta"><label><span class="n">F3.</span> Quando o documento falta, o que acontece? (A obrigação atrasa? Vocês lançam por estimativa? Fica "pendente" e ninguém lembra?)</label><textarea name="F3"></textarea></div>
+      <div class="pergunta"><label><span class="n">F4.</span> Vocês controlam isso hoje em algum lugar (planilha de pendências, post-it, memória)? Funciona?</label><textarea name="F4"></textarea></div>
+      <div class="pergunta"><label><span class="n">F5.</span> Qual é o pior cliente em questão de mandar documento e o que vocês já tentaram fazer sobre isso?</label><textarea name="F5"></textarea></div>
+
+      <!-- BLOCO G -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco G</span><h2>Prazos e obrigações</h2></div>
+      <div class="pergunta"><label><span class="n">G1.</span> Quais são as obrigações que vocês mais se preocupam em não atrasar (SPED, DCTF, eSocial, DIRF, GFIP, DAS, outras)? Listem as 3 mais críticas.</label><textarea name="G1"></textarea></div>
+      <div class="pergunta"><label><span class="n">G2.</span> Como vocês sabem que um prazo está chegando hoje? (Calendário, planilha, o sistema avisa, memória da pessoa?)</label><textarea name="G2"></textarea></div>
+      <div class="pergunta"><label><span class="n">G3.</span> Já atrasaram alguma obrigação por falta de documento ou organização? O que custou (multa, retrabalho, cliente)?</label><textarea name="G3"></textarea></div>
+      <div class="pergunta"><label><span class="n">G4.</span> Alguma dessas obrigações depende de documento que o cliente precisa mandar? Quais?</label><textarea name="G4"></textarea></div>
+
+      <!-- BLOCO H -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco H</span><h2>Ferramentas e o que já tentaram</h2></div>
+      <div class="pergunta"><label><span class="n">H1.</span> Que ferramentas vocês usam hoje pra além do sistema contábil (WhatsApp, e-mail, planilhas, Google Drive, Dropbox, nuvem de outro fornecedor)?</label><textarea name="H1"></textarea></div>
+      <div class="pergunta"><label><span class="n">H2.</span> Já tentaram usar alguma ferramenta de gestão documental ou automação? Qual e por que parou/não deu certo?</label><textarea name="H2"></textarea></div>
+      <div class="pergunta"><label><span class="n">H3.</span> O que mais irrita a equipe hoje: receber documento bagunçado, digitar, conferir, cobrar cliente, achar documento perdido ou organizar arquivo? Ranqueiem do mais irritante pro menos.</label><textarea name="H3"></textarea></div>
+      <div class="pergunta"><label><span class="n">H4.</span> Se houvesse uma solução que fizesse uma dessas coisas por vocês, qual seria a primeira que vocês escolheriam?</label><textarea name="H4"></textarea></div>
+
+      <!-- BLOCO I -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco I</span><h2>Fechamento honesto</h2></div>
+      <div class="pergunta"><label><span class="n">I1.</span> Se eu resumir a dor de vocês numa frase, qual seria? (Ex.: "a gente vive caçando documento e digitando nota à mão")</label><textarea name="I1"></textarea></div>
+      <div class="pergunta"><label><span class="n">I2.</span> Quanto tempo por semana vocês achariam aceitável pagar pra recuperar? (Ex.: "se economizasse 2h por dia, valia a pena")</label><textarea name="I2"></textarea></div>
+      <div class="pergunta"><label><span class="n">I3.</span> O que vocês fazem hoje que é o mais "isso é absurdo, como a gente ainda faz assim?"</label><textarea name="I3"></textarea></div>
+
+      <!-- BLOCO J -->
+      <div class="bloco-header"><span class="bloco-tag">Bloco J</span><h2>Quem decide e o tamanho do problema</h2></div>
+      <div class="pergunta"><label><span class="n">J1.</span> Quem está respondendo?</label>
+        <select name="J1">
+          <option value="">Selecione…</option>
+          <option>Sócio / dono</option>
+          <option>Contador / responsável técnico</option>
+          <option>Auxiliar / analista</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="pergunta"><label><span class="n">J2.</span> Quanto vocês gastam por mês hoje para resolver esse problema (além do tempo da equipe — terceirização, hora-extra, multa, ferramenta)?</label>
+        <select name="J2">
+          <option value="">Selecione…</option>
+          <option>Quase nada</option>
+          <option>R$ 200–R$ 800/mês</option>
+          <option>R$ 800–R$ 2.000/mês</option>
+          <option>R$ 2.000–R$ 5.000/mês</option>
+          <option>Mais de R$ 5.000/mês</option>
+        </select>
+      </div>
+      <div class="pergunta"><label><span class="n">J3.</span> Se uma ferramenta eliminasse a maior parte da digitação e da caçada por documento, quanto vocês topariam pagar por mês?</label>
+        <select name="J3">
+          <option value="">Selecione…</option>
+          <option>Não pagaria</option>
+          <option>Até R$ 200/mês</option>
+          <option>R$ 200–R$ 500/mês</option>
+          <option>R$ 500–R$ 1.000/mês</option>
+          <option>Mais de R$ 1.000/mês</option>
+        </select>
+      </div>
+      <div class="pergunta"><label><span class="n">J4.</span> Com essa ferramenta pronta hoje, vocês assinariam?</label>
+        <select name="J4">
+          <option value="">Selecione…</option>
+          <option>Sim, assinaria hoje</option>
+          <option>Talvez, com mais informações</option>
+          <option>Não por enquanto</option>
+        </select>
+      </div>
+
+      <div class="pergunta" style="margin-top: 40px;">
+        <label>Seu nome / escritório (para identificar a resposta)</label>
+        <input type="text" name="_respondente" placeholder="ex.: Contabilidade Silva &amp; Souza">
+      </div>
+
+      <div class="resumo" id="resumo" style="display:none;">
+        <div class="bloco-header"><h2 style="font-size:16px;">Impacto estimado</h2></div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px;">
+          <div class="stat"><div class="stat-label">Digitação por documento</div><div class="kpi" id="rs-mais">—</div><div style="font-size:12px; color:var(--ink-soft);">min/documento à mão</div></div>
+          <div class="stat"><div class="stat-label">Horas/mês só de digitação</div><div class="kpi" id="rs-horas">—</div><div style="font-size:12px; color:var(--ink-soft);">supondo 22 dias úteis</div></div>
+          <div class="stat"><div class="stat-label">Custo mensal estimado</div><div class="kpi" id="rs-custo">—</div><div style="font-size:12px; color:var(--ink-soft);">assumindo R$ 30/hora de equipe</div></div>
+        </div>
+        <div class="hint" id="resumo-note" style="margin-top:14px;">Preencha D1, D2 e D4 para ver o tamanho do problema em números.</div>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="enviar" id="btn-enviar">Copiar respostas para o WhatsApp</button>
+        <div class="hint" id="status-hint">Ao enviar, as respostas são copiadas prontas — você cola no WhatsApp e me manda.</div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="exportar" id="btn-download">⬇ Baixar respostas (JSON)</button>
+          <button type="button" class="exportar" id="btn-copiar">📋 Copiar respostas (texto)</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div id="tab-done" style="display:none;">
+    <div class="done-screen">
+      <div class="stampmark">Pronto para enviar</div>
+      <h2>Suas respostas foram copiadas</h2>
+      <p>Agora basta abrir o WhatsApp e colar o texto mandando pra mim. Nada além das respostas é enviado — é tudo seu.</p>
+      <p style="margin-top:24px;">
+        <button type="button" class="enviar" id="btn-whatsapp">Abrir WhatsApp</button>
+      </p>
+      <div class="hint" style="margin-top:12px;">Se o botão não copiou automaticamente, use o botão acima ou volte e toque em "Copiar respostas".</div>
+    </div>
+  </div>
+
+  <div id="tab-resp" style="display:none;">
+    <div id="resp-content" class="loading">carregando respostas…</div>
+  </div>
+
+</div>
+
+<script>
+const QUESTOES = [
+  ["A1","Quantas pessoas trabalham no escritório e quantas lidam diretamente com documentos?"],
+  ["A2","Quantos clientes ativos vocês têm hoje? De que perfis (MEI, Simples Nacional, Lucro Presumido, Lucro Real, com ou sem funcionários)?"],
+  ["A3","Qual sistema/programa contábil vocês usam (Domínio, Contmatic, Omie, Mastermaq, outro)? Vocês gostam dele ou há partes que odeiam?"],
+  ["A4","Como os clientes se comunicam com vocês hoje (WhatsApp, e-mail, telefone, portal, presencial)? Qual predomina?"],
+  ["B1","Dos que você marcou, quais são os 3 que mais consomem tempo da equipe? Por quê?"],
+  ["B2","Quais são os que mais causam erro ou retrabalho? Em que tipo de erro?"],
+  ["C1","Como o documento chega no escritório na maioria das vezes?"],
+  ["C2","O que acontece do momento que chega até ele estar \"pronto\" no sistema?"],
+  ["C3","Esse passo a passo é igual para todos os documentos ou cada tipo tem um caminho diferente?"],
+  ["C4","Alguém confere o que foi digitado depois? Ou \"entra e está feito\"?"],
+  ["C5","Existe um padrão de nome e organização dos arquivos?"],
+  ["C6","Depois de lançado, os documentos são arquivados onde? Em quanto tempo acham um documento antigo?"],
+  ["D1","Em média, quantas horas por dia a equipe gasta só mexendo em documento?"],
+  ["D2","Desse tempo, quanto % é digitação manual de um documento que já veio pronto?"],
+  ["D3","Quando o escritório fecha as obrigações do mês, esse trabalho aumenta muito?"],
+  ["D4","Quantos documentos entram por dia, mais ou menos?"],
+  ["E1","Qual foi o último erro que vocês lembram causado por documento/digitação?"],
+  ["E2","Já aconteceu de um documento se perder? Quantas vezes por mês?"],
+  ["E3","Já aconteceu de digitar duas vezes ou lançar nota no cliente errado?"],
+  ["E4","Quanto tempo vocês gastam por semana corrigindo erros já lançados?"],
+  ["E5","Quanto tempo leva pra achar e responder um comprovante pedido pelo cliente?"],
+  ["F1","Quantos clientes são \"relapsos\" em mandar documento? Mais ou menos qual %?"],
+  ["F2","Quantas vezes por semana alguém precisa cobrar cliente por documento?"],
+  ["F3","Quando o documento falta, o que acontece?"],
+  ["F4","Vocês controlam isso hoje em algum lugar? Funciona?"],
+  ["F5","Qual é o pior cliente em questão de mandar documento e o que já tentaram fazer?"],
+  ["G1","Quais são as 3 obrigações mais críticas que vocês mais se preocupam em não atrasar?"],
+  ["G2","Como vocês sabem que um prazo está chegando hoje?"],
+  ["G3","Já atrasaram alguma obrigação por falta de documento ou organização?"],
+  ["G4","Alguma obrigação depende de documento que o cliente precisa mandar? Quais?"],
+  ["H1","Que ferramentas vocês usam hoje além do sistema contábil?"],
+  ["H2","Já tentaram usar alguma ferramenta de gestão documental ou automação?"],
+  ["H3","O que mais irrita a equipe hoje? Ranqueiem do mais irritante pro menos."],
+  ["H4","Se houvesse uma solução pra uma dessas coisas, qual seria a primeira escolhida?"],
+  ["I1","Se resumir a dor de vocês numa frase, qual seria?"],
+  ["I2","Quanto tempo por semana vocês achariam aceitável pagar pra recuperar?"],
+  ["I3","O que vocês fazem hoje que é o mais \"isso é absurdo, como a gente ainda faz assim?\""]
+];
+
+function showTab(which) {
+  document.getElementById('tab-form').style.display = which === 'form' ? '' : 'none';
+  document.getElementById('tab-done').style.display = which === 'done' ? '' : 'none';
+  document.getElementById('tab-resp').style.display = which === 'respostas' ? '' : 'none';
+  document.getElementById('tab-form-btn').classList.toggle('active', which === 'form' || which === 'done');
+  document.getElementById('tab-resp-btn').classList.toggle('active', which === 'respostas');
+  if (which === 'respostas') loadRespostas();
+}
+
+const STORAGE_KEY = 'questionario_respostas_v1';
+
+// ===== ENVIO VIA WHATSAPP =====
+// As respostas são copiadas prontas e a pessoa cola no WhatsApp. Nada sai do aparelho além do texto que ela própria decide mandar.
+
+// Número de destino (com DDI e DDD, só dígitos, ex.: "5511998887777").
+// Deixe vazio para só abrir o WhatsApp e a pessoa escolher com quem falar.
+const DESTINO_WA = '5521972657221';
+
+function copiarTextoWhatsApp(data) {
+  return formatarRespostaParaTexto(data);
+}
+
+function abrirWhatsApp(texto) {
+  const url = 'https://wa.me/' + (DESTINO_WA || '') + '?text=' + encodeURIComponent(texto);
+  window.open(url, '_blank');
+}
+
+function copiarTexto(texto) {
+  const promise = navigator.clipboard
+    ? navigator.clipboard.writeText(texto)
+    : Promise.reject(new Error('clipboard indisponivel'));
+  return promise;
+}
+
+document.getElementById('questionario').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btn-enviar');
+  const hint = document.getElementById('status-hint');
+  const data = lerFormulario(e.target);
+
+  const ok = salvarLocal(data);
+  if (!ok) {
+    hint.textContent = 'Erro ao salvar localmente. Tente "Copiar respostas" direto.';
+    hint.style.color = '#a8422f';
+    return;
+  }
+
+  btn.disabled = true;
+  hint.style.color = '';
+
+  const texto = copiarTextoWhatsApp(data);
+
+  copiarTexto(texto).then(function() {
+    hint.textContent = 'Respostas copiadas!';
+    abrirWhatsApp(texto);
+    showTab('done');
+  }).catch(function() {
+    // clipboard falhou: seguir para a tela de envio onde há o botão de abrir WA e copiar
+    abrirWhatsApp(texto);
+    showTab('done');
+  });
+});
+
+document.getElementById('btn-copiar').addEventListener('click', function() {
+  const lista = carregarLista();
+  const ultima = lista[lista.length - 1];
+  const texto = ultima ? copiarTextoWhatsApp(ultima) : 'Nenhuma resposta salva ainda.';
+  const hint = document.getElementById('status-hint');
+  copiarTexto(texto).then(function() {
+    if (hint) hint.textContent = 'Copiado!';
+  }).catch(function() {
+    if (hint) {
+      hint.textContent = 'Não consegui copiar automático. Use o botão "Copiar respostas" e cole.';
+      hint.style.color = '#a8422f';
+    }
+  });
+});
+
+document.getElementById('btn-whatsapp').addEventListener('click', function() {
+  const lista = carregarLista();
+  const ultima = lista[lista.length - 1];
+  if (ultima) abrirWhatsApp(copiarTextoWhatsApp(ultima));
+});
+
+function salvarLocal(data) {
+  const lista = carregarLista();
+  lista.push(data);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    return true;
+  } catch (e) {
+    window._quotaError = true;
+    return false;
+  }
+}
+
+function carregarLista() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function lerFormulario(form) {
+  const data = {};
+  QUESTOES.forEach(([id]) => { data[id] = form.elements[id].value.trim(); });
+  data['_respondente'] = form.elements['_respondente'].value.trim();
+
+  const inventario = [];
+  document.querySelectorAll('[data-inv]').forEach(cb => {
+    const item = cb.getAttribute('data-inv');
+    const fmtInput = document.querySelector(`[data-invfmt="${item}"]`);
+    const outroInput = document.querySelector('[data-invoutro]');
+    inventario.push({
+      item: item === 'Outros' && outroInput && outroInput.value.trim() ? outroInput.value.trim() : item,
+      marcado: cb.checked,
+      formato: fmtInput ? fmtInput.value.trim() : ''
+    });
+  });
+  data['_inventario'] = inventario;
+  data['_enviado_em'] = new Date().toISOString();
+  const d1 = parseFloat(form.elements['D1'].value);
+  const d2 = parseFloat(form.elements['D2'].value);
+  const d4 = parseFloat(form.elements['D4'].value);
+  if (d1 > 0 && d4 > 0) {
+    const p = isNaN(d2) ? 0 : d2;
+    data['_metricas'] = {
+      minutosPorDoc: Math.round((d1 * 60 * (p / 100)) / d4),
+      horasDigMes: Math.round(d1 * (p / 100) * 22),
+      custoMensal: Math.round(d1 * (p / 100) * 22 * 30)
+    };
+  }
+  return data;
+}
+
+function atualizarResumo() {
+  const d1 = parseFloat(document.querySelector('[name="D1"]').value);
+  const d2 = parseFloat(document.querySelector('[name="D2"]').value);
+  const d4 = parseFloat(document.querySelector('[name="D4"]').value);
+  const box = document.getElementById('resumo');
+  const note = document.getElementById('resumo-note');
+  if (!d1 || isNaN(d1) || !d4 || isNaN(d4)) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  const pct = isNaN(d2) ? 0 : d2;
+  const minDoc = Math.round((d1 * 60 * (pct / 100)) / d4);
+  const horasMes = Math.round(d1 * (pct / 100) * 22);
+  const custo = Math.round(d1 * (pct / 100) * 22 * 30);
+  document.getElementById('rs-mais').textContent = minDoc + ' min';
+  document.getElementById('rs-horas').textContent = horasMes + ' h';
+  document.getElementById('rs-custo').textContent = 'R$ ' + custo.toLocaleString('pt-BR');
+  note.textContent = 'Estimativa com 22 dias úteis/mês e R$ 30/hora. Se o valor da sua equipe for diferente, ajuste por conta.';
+}
+
+document.querySelectorAll('[name="D1"],[name="D2"],[name="D4"]').forEach(function(el) {
+  el.addEventListener('input', atualizarResumo);
+});
+
+function formatarRespostaParaTexto(data) {
+  const linhas = [];
+  linhas.push('RESPOSTAS — ' + (data['_respondente'] || 'Sem nome'));
+  linhas.push('Enviado em: ' + (data['_enviado_em'] ? new Date(data['_enviado_em']).toLocaleString('pt-BR') : ''));
+  linhas.push('');
+  QUESTOES.forEach(([id, texto]) => {
+    const val = data[id];
+    linhas.push(id + '. ' + texto);
+    linhas.push('  -> ' + (val || '(sem resposta)'));
+    linhas.push('');
+  });
+  const marcados = (data['_inventario'] || []).filter(i => i.marcado);
+  if (marcados.length) {
+    linhas.push('INVENTÁRIO MARCADO:');
+    marcados.forEach(i => linhas.push('  - ' + i.item + (i.formato ? ' (' + i.formato + ')' : '')));
+    linhas.push('');
+  }
+  return linhas.join('\n');
+}
+
+function exportarTodosTexto() {
+  const lista = carregarLista();
+  if (!lista.length) return 'Nenhuma resposta salva neste navegador ainda.';
+  return lista.map(formatarRespostaParaTexto).join('\n\n===== RESPOSTA ACIMA =====\n\n');
+}
+
+async function loadRespostas() {
+  const el = document.getElementById('resp-content');
+  const lista = carregarLista();
+
+  el.className = 'loading';
+  el.textContent = 'carregando respostas…';
+
+  if (lista.length === 0) {
+    el.className = 'empty-state';
+    el.textContent = 'Nenhuma resposta enviada neste navegador ainda.';
+    return;
+  }
+
+  const items = lista.slice().sort((a, b) => (b._enviado_em || '').localeCompare(a._enviado_em || ''));
+
+  el.className = 'resp-list';
+  el.innerHTML = '';
+  items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'resp-card';
+    const when = item._enviado_em ? new Date(item._enviado_em).toLocaleString('pt-BR') : '';
+    const nome = item._respondente || 'Sem nome';
+
+    let inner = `<div class="meta"><span>${escapeHtml(nome)}</span><span>${when}</span></div>`;
+    inner += '<details><summary>Ver respostas completas</summary>';
+
+    QUESTOES.forEach(([id, texto]) => {
+      const val = item[id];
+      if (val) {
+        inner += `<div class="resp-block"><div class="q">${id}. ${escapeHtml(texto)}</div><div class="a">${escapeHtml(val)}</div></div>`;
+      }
+    });
+
+    if (item._inventario) {
+      const marcados = item._inventario.filter(i => i.marcado);
+      if (marcados.length) {
+        inner += `<div class="resp-block"><div class="q">Inventário de documentos marcados</div><div class="a">` +
+          marcados.map(i => `${i.item}${i.formato ? ' — ' + escapeHtml(i.formato) : ''}`).join('\n') +
+          `</div></div>`;
+      }
+    }
+
+    if (item._metricas) {
+      inner += `<div class="resp-block"><div class="q">Impacto estimado</div><div class="a">` +
+        `Digitação por documento: ${item._metricas.minutosPorDoc} min` +
+        `\nHoras/mês só de digitação: ${item._metricas.horasDigMes} h` +
+        `\nCusto mensal estimado: R$ ${item._metricas.custoMensal.toLocaleString('pt-BR')}` +
+        `</div></div>`;
+    }
+
+    inner += '</details>';
+    card.innerHTML = inner;
+    el.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
